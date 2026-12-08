@@ -21,28 +21,71 @@ Serving the HTML pages.
 Testing the webserver.
 
 # PROGRAM:
-<h1>My Laptop Specifications</h1>
-
-<h2>Windows System Information</h2>
-
-<p><b>Device Name:</b> TL15-53M-G2</p>
-
-<p><b>Processor:</b> Intel(R) Core(TM) 5 210H (2.20 GHz)</p>
-
-<p><b>Installed RAM:</b> 16 GB</p>
-
-<p><b>Graphics Card:</b> Intel(R) Graphics (128 MB)</p>
-
-<p><b>Storage:</b> 477 GB</p>
-
-<p><b>System Type:</b> 64-bit Operating System, x64-based processor</p>
-
-<p><b>Windows Edition:</b> Windows 11</p>
-
+<html>
+<head>
+    <title>My Simple Web Server</title>
+    <style>
+        body {
+            margin: 0;
+            font-family:Arial,sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align_items: center;
+            height: 100vh;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text_align: center;
+            box-shadow: 0 10px 30px r gba(0,0,0,0.3);
+            width: 400px;
+        }
+        h1 {
+            color: #764ba2;
+            font-size: 28px;
+        }
+        p {
+            color: #555;
+            font-size: 17px;
+    
+        }
+        .btn {
+            background: #764ba2;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        .btn:hover {
+            background: #667eea;
+        }
+        .footer {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">  
+        <h1>My Simple Web Server</h1>
+        <p>Hello! This is my Simple Web Server Experiment.</p>
+        <p>Server is running on <b>Port 8000</b></p>
+        <button class="btn" onclick="alert('server Working Successfully!')">Click Me</button>
+        <div class="footer">Created using HTML + CSC  + python</div>
+    </div>
+</body>
+</html>
 
 
 # OUTPUT:
-<img width="787" height="448" alt="image" src="https://github.com/user-attachments/assets/7a5b9907-9055-481e-9373-7c8f32c4ffca" />
+<img width="1040" height="573" alt="Screenshot 2026-12-08 121908" src="https://github.com/user-attachments/assets/c33c0795-3566-4ca0-88fc-ee9748035bad" />
+
 
 
 
