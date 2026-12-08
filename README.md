@@ -21,42 +21,145 @@ Serving the HTML pages.
 Testing the webserver.
 
 # PROGRAM:
-from http.server import HTTPServer, SimpleHTTPRequestHandler
+index.html
 
-server = HTTPServer(("127.0.0.1", 8000), SimpleHTTPRequestHandler)
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Laptop Specifications</title>
 
-print("Web Server Started!") print("Open http://127.0.0.1:8000")
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            text-align: center;
+            padding: 40px;
+        }
 
-server.serve_forever()
-<h1>TCP/IP Protocol Suite</h1>
+        .container {
+            background: white;
+            padding: 30px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 12px;
+        }
 
-<h3>Name: S. sharan</h3>
-<h3>Register Number: 26016882</h3>
+        h1 {
+            color: #2563eb;
+        }
 
-<hr>
+        .info {
+            background: #eef2ff;
+            padding: 15px;
+            margin: 12px;
+            border-radius: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
 
-<h1>TCP/IP Protocol Suite</h1>
+<body>
 
-<h3>Name: A. Tribhuvan</h3>
-<h3>Register Number: 26012417</h3>
+<div class="container">
 
-<hr>
+    <h1>My Laptop Specifications</h1>
+    <p>Windows System Information</p>
 
-<h2>Application Layer</h2>
-<p>HTTP, HTTPS, FTP, SMTP, DNS, DHCP</p>
+    <div id="specifications">
+        Loading system information...
+    </div>
 
-<h2>Transport Layer</h2>
-<p>TCP, UDP</p>
+</div>
 
-<h2>Internet Layer</h2>
-<p>IP, ICMP, IGMP, ARP</p>
+<script>
+fetch("/specs")
+.then(response => response.json())
+.then(data => {
 
-<h2>Network Access Layer</h2>
-<p>Ethernet, Wi-Fi, PPP</p>
-<p>Ethernet, Wi-Fi, PPP</p>
+    let output = "";
+
+    for (let key in data) {
+        output += `
+            <div class="info">
+                <b>${key}:</b> ${data[key]}
+            </div>
+        `;
+    }
+
+    document.getElementById("specifications").innerHTML = output;
+
+});
+</script>
+
+</body>
+</html>
 
 
-# OUTPUT:<img width="1097" height="632" alt="image" src="https://github.com/user-attachments/assets/2bb18746-e6ac-4268-a9dd-451ad6635616" />
+
+
+sever.py
+
+import http.server
+import socketserver
+import json
+import platform
+import os
+
+PORT = 8000
+
+class MyHandler(http.server.SimpleHTTPRequestHandler):
+
+    def do_GET(self):
+
+        if self.path == "/specs":
+
+            specs = {
+                "Operating System": platform.system(),
+                "Windows Version": platform.version(),
+                "Processor": platform.processor(),
+                "Machine Architecture": platform.machine(),
+                "Computer Name": platform.node(),
+                "Python Version": platform.python_version()
+            }
+
+            # Get RAM information using Windows command
+            try:
+                import subprocess
+
+                result = subprocess.check_output(
+                    ["powershell", "-NoProfile", "-Command",
+                     "(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory"],
+                    text=True
+                )
+
+                ram = round(int(result.strip()) / (1024 ** 3), 2)
+                specs["Installed RAM"] = str(ram) + " GB"
+
+            except Exception:
+                specs["Installed RAM"] = "Not Available"
+
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+
+            self.wfile.write(json.dumps(specs).encode())
+
+        else:
+            super().do_GET()
+
+
+with socketserver.TCPServer(("", PORT), MyHandler) as server:
+
+    print("Server started successfully!")
+    print(f"Open http://127.0.0.1:{PORT}")
+
+    server.serve_forever()
+
+
+
+# OUTPUT:
+<img width="1072" height="597" alt="image" src="https://github.com/user-attachments/assets/285eaab5-e6b9-47a7-b49b-0cb7cc63541d" />
+
 
 
 # RESULT:
