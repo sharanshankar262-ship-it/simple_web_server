@@ -30,8 +30,8 @@ print("Web Server Started!") print("Open http://127.0.0.1:8000")
 server.serve_forever()
 <h1>TCP/IP Protocol Suite</h1>
 
-<h3>Name: A. Tribhuvan</h3>
-<h3>Register Number: 26012417</h3>
+<h3>Name: S. sharan</h3>
+<h3>Register Number: 26016882</h3>
 
 <hr>
 
