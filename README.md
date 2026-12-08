@@ -35,6 +35,13 @@ server.serve_forever()
 
 <hr>
 
+<h1>TCP/IP Protocol Suite</h1>
+
+<h3>Name: A. Tribhuvan</h3>
+<h3>Register Number: 26012417</h3>
+
+<hr>
+
 <h2>Application Layer</h2>
 <p>HTTP, HTTPS, FTP, SMTP, DNS, DHCP</p>
 
@@ -46,7 +53,11 @@ server.serve_forever()
 
 <h2>Network Access Layer</h2>
 <p>Ethernet, Wi-Fi, PPP</p>
+<p>Ethernet, Wi-Fi, PPP</p>
+
+
 # OUTPUT:<img width="1097" height="632" alt="image" src="https://github.com/user-attachments/assets/2bb18746-e6ac-4268-a9dd-451ad6635616" />
+
 
 # RESULT:
 The program for implementing simple webserver is executed successfully.
