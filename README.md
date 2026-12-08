@@ -21,34 +21,34 @@ Serving the HTML pages.
 Testing the webserver.
 
 # PROGRAM:
-<html>
-<head>
-    <title>My Simple Web Server</title>
-    <style>
-        body {
-            margin: 0;
-            font-family:Arial,sans-serif;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            display: flex;
-            justify-content: center;
-            align_items: center;
-            height: 100vh;
-        }
-        .card {
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
-            text_align: center;
-            box-shadow: 0 10px 30px r gba(0,0,0,0.3);
-            width: 400px;
-        }
-        h1 {
-            color: #764ba2;
-            font-size: 28px;
-        }
-        p {
-            color: #555;
-            font-size: 17px;
+    <html>
+    <head>
+        <title>My Simple Web Server</title>
+        <style>
+            body {
+                margin: 0;
+                font-family:Arial,sans-serif;
+                background: linear-gradient(135deg, #667eea, #764ba2);
+                display: flex;
+                justify-content: center;
+                align_items: center;
+                height: 100vh;
+            }
+            .card {
+                background: white;
+                padding: 40px;
+                border-radius: 20px;
+                text_align: center;
+                box-shadow: 0 10px 30px r gba(0,0,0,0.3);
+                width: 400px;
+            }
+            h1 {
+                color: #764ba2;
+                font-size: 28px;
+            }
+            p {
+                color: #555;
+                font-size: 17px;
     
         }
         .btn {
@@ -70,17 +70,17 @@ Testing the webserver.
             color: #999;
         }
     </style>
-</head>
-<body>
-    <div class="card">  
-        <h1>My Simple Web Server</h1>
-        <p>Hello! This is my Simple Web Server Experiment.</p>
-        <p>Server is running on <b>Port 8000</b></p>
-        <button class="btn" onclick="alert('server Working Successfully!')">Click Me</button>
-        <div class="footer">Created using HTML + CSC  + python</div>
-    </div>
-</body>
-</html>
+    </head>
+    <body>
+        <div class="card">  
+            <h1>My Simple Web Server</h1>
+            <p>Hello! This is my Simple Web Server Experiment.</p>
+            <p>Server is running on <b>Port 8000</b></p>
+            <button class="btn" onclick="alert('server Working Successfully!')">Click Me</button>
+            <div class="footer">Created using HTML + CSC  + python</div>
+        </div>
+    </body>
+    </html>
 
 
 # OUTPUT:
